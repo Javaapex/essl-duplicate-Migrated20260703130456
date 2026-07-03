@@ -1,0 +1,144 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: functional.spec.ts >> Submit empty form on /register shows validation error
+- Location: functional.spec.ts:134:5
+
+# Error details
+
+```
+Test timeout of 60000ms exceeded.
+```
+
+```
+Error: locator.click: Test timeout of 60000ms exceeded.
+Call log:
+  - waiting for locator('button:has-text("Register"), input[type=submit], button')
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e2]: "{\"detail\":\"Not found\"}"
+```
+
+# Test source
+
+```ts
+  40  | test('Page / renders without errors', async ({ page }) => {
+  41  |   const response = await page.goto(`${baseUrl}/`);  
+  42  |   expect(response).not.toBeNull();  
+  43  |   expect(response!.status()).toBeLessThan(500);  
+  44  |   await page.waitForLoadState('networkidle');  
+  45  |   await page.screenshot({ path: 'screenshots/page-loaded.png', fullPage: true });
+  46  | await expect(page.locator('text=Internal Server Error')).toBeHidden();
+  47  | await expect(page.locator('text=NullPointerException')).toBeHidden();
+  48  | await expect(page.locator('body')).toBeVisible();
+  49  | await expect(page.locator('text=Sign in to your account')).toBeVisible();
+  50  |   await page.screenshot({ path: 'screenshots/result.png', fullPage: true });
+  51  | });
+  52  | test('Submit empty form on / shows validation error', async ({ page }) => {
+  53  |   const response = await page.goto(`${baseUrl}/`);  
+  54  |   expect(response).not.toBeNull();  
+  55  |   expect(response!.status()).toBeLessThan(500);  
+  56  |   await page.waitForLoadState('networkidle');  
+  57  |   await page.screenshot({ path: 'screenshots/page-loaded.png', fullPage: true });
+  58  | await page.locator('button:has-text("Login"), input[type=submit], button').click();  
+  59  |   await page.waitForTimeout(500);  
+  60  |   await page.screenshot({ path: 'screenshots/click-button:has-text(Login), input[type=submit], button.png', fullPage: true });
+  61  | await expect(page.locator('text=500 Internal Server Error')).toBeHidden();
+  62  | await expect(page.locator('text=NullPointerException')).toBeHidden();
+  63  | await expect(page.locator('body')).toBeVisible();
+  64  |   await page.screenshot({ path: 'screenshots/result.png', fullPage: true });
+  65  | });
+  66  | test('Verify /profile displays heading Profile Information', async ({ page }) => {
+  67  |   const response = await page.goto(`${baseUrl}/profile`);  
+  68  |   expect(response).not.toBeNull();  
+  69  |   expect(response!.status()).toBeLessThan(500);  
+  70  |   await page.waitForLoadState('networkidle');  
+  71  |   await page.screenshot({ path: 'screenshots/page-loaded.png', fullPage: true });
+  72  | await expect(page.locator('text=Profile Information')).toBeVisible();
+  73  |   await page.screenshot({ path: 'screenshots/result.png', fullPage: true });
+  74  | });
+  75  | test('Page /profile renders without errors', async ({ page }) => {
+  76  |   const response = await page.goto(`${baseUrl}/profile`);  
+  77  |   expect(response).not.toBeNull();  
+  78  |   expect(response!.status()).toBeLessThan(500);  
+  79  |   await page.waitForLoadState('networkidle');  
+  80  |   await page.screenshot({ path: 'screenshots/page-loaded.png', fullPage: true });
+  81  | await expect(page.locator('text=Internal Server Error')).toBeHidden();
+  82  | await expect(page.locator('text=NullPointerException')).toBeHidden();
+  83  | await expect(page.locator('body')).toBeVisible();
+  84  | await expect(page.locator('text=Profile Information')).toBeVisible();
+  85  |   await page.screenshot({ path: 'screenshots/result.png', fullPage: true });
+  86  | });
+  87  | test.describe('Registration Page', () => {
+  88  |   test.beforeEach(async ({ page }) => {
+  89  |     await page.goto(`${baseUrl}/register`);
+  90  |     await page.waitForLoadState('networkidle');
+  91  |     await page.screenshot({ path: 'screenshots/navigate-register.png', fullPage: true });
+  92  |   });
+  93  | 
+  94  |   test('/register displays heading Registration page renders correctly', async ({ page }) => {
+  95  | await expect(page.locator('text=Registration')).toBeVisible();
+  96  |   });
+  97  | 
+  98  |   test('form submission works correctly', async ({ page }) => {
+  99  | await page.locator('[placeholder="Firstname"]').fill('Firstname');  
+  100 |   await page.screenshot({ path: 'screenshots/fill-[placeholder=Firstname].png', fullPage: true });
+  101 | await page.locator('[placeholder="Lastname"]').fill('Lastname');  
+  102 |   await page.screenshot({ path: 'screenshots/fill-[placeholder=Lastname].png', fullPage: true });
+  103 | await page.locator('[placeholder="Email"]').fill('test@example.com');  
+  104 |   await page.screenshot({ path: 'screenshots/fill-[placeholder=Email].png', fullPage: true });
+  105 | await page.locator('[placeholder="Password"]').fill('TestPassword123!');  
+  106 |   await page.screenshot({ path: 'screenshots/fill-[placeholder=Password].png', fullPage: true });
+  107 | await page.locator('[placeholder="Birthdate"]').fill('2026-01-15');  
+  108 |   await page.screenshot({ path: 'screenshots/fill-[placeholder=Birthdate].png', fullPage: true });
+  109 | await page.locator('[placeholder="Phone"]').fill('Phone');  
+  110 |   await page.screenshot({ path: 'screenshots/fill-[placeholder=Phone].png', fullPage: true });
+  111 | await page.locator('[placeholder="Address"]').fill('Address');  
+  112 |   await page.screenshot({ path: 'screenshots/fill-[placeholder=Address].png', fullPage: true });
+  113 | await page.locator('button:has-text("Register"), input[type=submit], button').click();  
+  114 |   await page.waitForTimeout(500);  
+  115 |   await page.screenshot({ path: 'screenshots/click-button:has-text(Register), input[type=submit], button.png', fullPage: true });
+  116 | await expect(page.locator('text=500')).toBeHidden();
+  117 | await expect(page.locator('text=Exception')).toBeHidden();
+  118 | await expect(page.locator('a[href*=\'/\']')).toBeVisible();
+  119 | await expect(page.locator('a[href*=\'/\']')).toBeVisible();
+  120 |   });
+  121 | });
+  122 | test('Page /register renders without errors', async ({ page }) => {
+  123 |   const response = await page.goto(`${baseUrl}/register`);  
+  124 |   expect(response).not.toBeNull();  
+  125 |   expect(response!.status()).toBeLessThan(500);  
+  126 |   await page.waitForLoadState('networkidle');  
+  127 |   await page.screenshot({ path: 'screenshots/page-loaded.png', fullPage: true });
+  128 | await expect(page.locator('text=Internal Server Error')).toBeHidden();
+  129 | await expect(page.locator('text=NullPointerException')).toBeHidden();
+  130 | await expect(page.locator('body')).toBeVisible();
+  131 | await expect(page.locator('text=Registration')).toBeVisible();
+  132 |   await page.screenshot({ path: 'screenshots/result.png', fullPage: true });
+  133 | });
+  134 | test('Submit empty form on /register shows validation error', async ({ page }) => {
+  135 |   const response = await page.goto(`${baseUrl}/register`);  
+  136 |   expect(response).not.toBeNull();  
+  137 |   expect(response!.status()).toBeLessThan(500);  
+  138 |   await page.waitForLoadState('networkidle');  
+  139 |   await page.screenshot({ path: 'screenshots/page-loaded.png', fullPage: true });
+> 140 | await page.locator('button:has-text("Register"), input[type=submit], button').click();  
+      |                                                                               ^ Error: locator.click: Test timeout of 60000ms exceeded.
+  141 |   await page.waitForTimeout(500);  
+  142 |   await page.screenshot({ path: 'screenshots/click-button:has-text(Register), input[type=submit], button.png', fullPage: true });
+  143 | await expect(page.locator('text=500 Internal Server Error')).toBeHidden();
+  144 | await expect(page.locator('text=NullPointerException')).toBeHidden();
+  145 | await expect(page.locator('body')).toBeVisible();
+  146 |   await page.screenshot({ path: 'screenshots/result.png', fullPage: true });
+  147 | });
+  148 | 
+```
